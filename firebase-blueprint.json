@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil do usuário no marketplace",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "description": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["uid", "username", "displayName", "rating", "reviewCount", "createdAt"]
+    },
+    "Ad": {
+      "title": "Ad",
+      "description": "Anúncio de produto ou serviço",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "description", "price", "category", "sellerId", "sellerName", "location", "status", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Avaliação de um usuário por outro",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "adId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["adId", "reviewerId", "reviewerName", "targetUserId", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Coleção de perfis de usuários"
+    },
+    "/ads/{adId}": {
+      "schema": "Ad",
+      "description": "Coleção de anúncios"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Coleção de avaliações"
+    }
+  }
+}
